@@ -1481,6 +1481,316 @@
     </div>
   </dialog>
 
+  <!-- ======================================================================
+       FLOATING INTERACTIVE CAT MASCOT (Inline Fluffy Tabby Ragdoll SVG)
+       ====================================================================== -->
+  <aside id="cat-mascot-widget" class="cat-mascot-widget" aria-label="Maskot kucing pendamping">
+    <!-- Compact Auto-Hiding Speech Bubble (Direct Sweet Quotes on Click / Moods) -->
+    <div id="cat-speech-bubble" class="cat-speech-bubble" hidden role="status" aria-live="polite">
+      <p id="cat-bubble-text" class="text-[0.8rem] font-semibold text-ink leading-snug text-center">
+        Meow! Semangat terus ya hari ini~ 🐾
+      </p>
+    </div>
+
+    <!-- Cat Stage Container -->
+    <div id="cat-mascot-stage" class="cat-mascot-stage" data-mood="idle">
+      <!-- Small Hide Button (top-right of cat) -->
+      <button
+        type="button"
+        id="cat-toggle-hide"
+        class="cat-hide-btn outline-none focus:outline-none"
+        title="Sembunyikan kucing sementara"
+        aria-label="Sembunyikan maskot kucing"
+      >
+        —
+      </button>
+
+      <!-- Interactive Cat Button -->
+      <button
+        type="button"
+        id="cat-mascot-btn"
+        class="cat-mascot-btn outline-none focus:outline-none focus-visible:outline-none"
+        aria-label="Sapa kucing pendampingmu"
+        title="Klik aku! Meow~"
+      >
+        <!-- Inline Soft Chibi / Watercolor Fluffy Cream-Tabby Cat SVG -->
+        <svg id="cat-mascot-svg" class="cat-mascot-svg" viewBox="0 0 180 180" width="122" height="122" aria-hidden="true">
+          <defs>
+            <!-- Soft watercolor fur gradients matching reference fluffy lynx-point cat -->
+            <radialGradient id="catBodyFur" cx="48%" cy="38%" r="62%">
+              <stop offset="0%" stop-color="#FFFDF8"/>
+              <stop offset="62%" stop-color="#F5EFE5"/>
+              <stop offset="100%" stop-color="#DFD6CA"/>
+            </radialGradient>
+            <radialGradient id="catManeFur" cx="50%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="68%" stop-color="#F8F3EB"/>
+              <stop offset="100%" stop-color="#E4DBD0"/>
+            </radialGradient>
+            <radialGradient id="catHeadFur" cx="50%" cy="46%" r="58%">
+              <stop offset="0%" stop-color="#FCF9F3"/>
+              <stop offset="65%" stop-color="#EFE9DF"/>
+              <stop offset="100%" stop-color="#D4C9BC"/>
+            </radialGradient>
+            <linearGradient id="catTabbyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6F655D"/>
+              <stop offset="100%" stop-color="#9A8F86"/>
+            </linearGradient>
+            <linearGradient id="catEarOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#4F4741"/>
+              <stop offset="35%" stop-color="#7E746B"/>
+              <stop offset="100%" stop-color="#C9BFB3"/>
+            </linearGradient>
+            <linearGradient id="catEarInner" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#D9C6C3"/>
+              <stop offset="100%" stop-color="#F3E7E2"/>
+            </linearGradient>
+            <radialGradient id="catEyeDark" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#3B3331"/>
+              <stop offset="55%" stop-color="#1E1918"/>
+              <stop offset="100%" stop-color="#110E0E"/>
+            </radialGradient>
+            <linearGradient id="catNoseGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#8B6763"/>
+              <stop offset="55%" stop-color="#BA8684"/>
+              <stop offset="100%" stop-color="#7B5653"/>
+            </linearGradient>
+            <radialGradient id="catBlush" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F0A9B5" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#F0A9B5" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="catSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5C4D46" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+
+          <!-- Floating reaction accents (Hearts + Stars for happy, Zzz for sleepy, Sparkles for excited/encourage/wink) -->
+          <g class="cat-fx-hearts" opacity="0">
+            <path class="cat-heart-1" d="M144 36 C144 32, 138 31, 138 35 C138 39, 144 43, 144 43 C144 43, 150 39, 150 35 C150 31, 144 32, 144 36 Z" fill="#E892A2"/>
+            <path class="cat-heart-2" d="M34 44 C34 41, 29.5 40.5, 29.5 43.5 C29.5 46.5, 34 49.5, 34 49.5 C34 49.5, 38.5 46.5, 38.5 43.5 C38.5 40.5, 34 41, 34 44 Z" fill="#F0B1BC"/>
+            <path class="cat-star-1" d="M156 54 L157.8 58 L162 59.5 L157.8 61 L156 65 L154.2 61 L150 59.5 L154.2 58 Z" fill="#F2CF78"/>
+          </g>
+
+          <g class="cat-fx-zzz" opacity="0" font-family="'Caveat', cursive" font-weight="700" fill="#7C98B3">
+            <text class="cat-z-1" x="132" y="48" font-size="17">z</text>
+            <text class="cat-z-2" x="144" y="34" font-size="22">Z</text>
+            <text class="cat-z-3" x="158" y="21" font-size="15">z</text>
+          </g>
+
+          <g class="cat-fx-sparkle" opacity="0">
+            <path d="M146 28 L148 33 L153 35 L148 37 L146 42 L144 37 L139 35 L144 33 Z" fill="#F2CF78"/>
+            <path d="M32 34 L33.5 37.5 L37 39 L33.5 40.5 L32 44 L30.5 40.5 L27 39 L30.5 37.5 Z" fill="#E8B9C1"/>
+          </g>
+
+          <!-- Main Cat Group with soft drop shadow -->
+          <g class="cat-whole" filter="url(#catSoftShadow)">
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="88" cy="166" rx="50" ry="8" fill="#8C7B72" opacity="0.2"/>
+
+            <!-- Fluffy Swaying Tail (behind body, cream with taupe-gray tabby tip) -->
+            <g class="cat-tail">
+              <path d="M126 146 C152 142, 168 122, 161 98 C156 83, 140 86, 138 98 C136 112, 142 126, 120 134 Z"
+                    fill="url(#catBodyFur)" stroke="#9C8F85" stroke-width="1.4" stroke-linejoin="round"/>
+              <!-- Fluffy tail fur tufts & soft taupe tabby tip -->
+              <path d="M159 95 C155 85, 144 86, 141 94 C146 95, 152 96, 159 95 Z" fill="#8F857C" opacity="0.72"/>
+              <path d="M161 106 C155 104, 148 105, 142 108" stroke="#8F857C" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+              <path d="M158 118 C152 116, 146 118, 141 121" stroke="#9B9188" stroke-width="2.8" stroke-linecap="round" opacity="0.4"/>
+            </g>
+
+            <!-- Fluffy Seated Cream Body -->
+            <g class="cat-body-group">
+              <path d="M46 154 C42 128, 52 102, 88 102 C124 102, 136 126, 130 154 C126 164, 110 166, 88 166 C66 166, 50 164, 46 154 Z"
+                    fill="url(#catBodyFur)" stroke="#A79B91" stroke-width="1.35"/>
+
+              <!-- Soft taupe shoulder/flank shading like photo -->
+              <path d="M51 125 C56 122, 64 126, 65 138 C58 140, 52 138, 49 134 Z" fill="#B6ACA2" opacity="0.45"/>
+              <path d="M126 125 C120 123, 114 128, 113 138 C120 140, 125 138, 128 133 Z" fill="#B6ACA2" opacity="0.42"/>
+
+              <!-- Fluffy Front Legs with Distinct Brownish-Gray Tabby Stripes + Cream Paws -->
+              <!-- Left Front Leg -->
+              <g>
+                <path d="M56 130 C52 142, 54 156, 62 162 C68 166, 78 165, 80 158 C82 150, 79 138, 76 130 Z"
+                      fill="#F4EFE6" stroke="#A79B91" stroke-width="1.2"/>
+                <!-- Tabby leg stripes -->
+                <path d="M56 138 Q65 135 76 139" stroke="#857B72" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.72"/>
+                <path d="M55 146 Q65 143 78 147" stroke="#7A7068" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.68"/>
+                <path d="M57 153 Q66 151 77 154" stroke="#948A81" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.58"/>
+                <!-- Little white paw toes -->
+                <ellipse cx="68" cy="161" rx="10" ry="5.5" fill="#FFFDF9" stroke="#BFB4AA" stroke-width="0.9"/>
+                <path d="M64 160 L64 164 M69 160 L69 164.5 M73.5 160 L73.5 163.5" stroke="#B6AAA0" stroke-width="0.9" stroke-linecap="round"/>
+              </g>
+
+              <!-- Right Front Leg -->
+              <g>
+                <path d="M120 130 C124 142, 122 156, 114 162 C108 166, 98 165, 96 158 C94 150, 97 138, 100 130 Z"
+                      fill="#F4EFE6" stroke="#A79B91" stroke-width="1.2"/>
+                <!-- Tabby leg stripes -->
+                <path d="M100 139 Q111 135 120 138" stroke="#857B72" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.72"/>
+                <path d="M98 147 Q111 143 121 146" stroke="#7A7068" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.68"/>
+                <path d="M99 154 Q110 151 119 153" stroke="#948A81" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.58"/>
+                <!-- Little white paw toes -->
+                <ellipse cx="108" cy="161" rx="10" ry="5.5" fill="#FFFDF9" stroke="#BFB4AA" stroke-width="0.9"/>
+                <path d="M102.5 160 L102.5 163.5 M107 160 L107 164.5 M112 160 L112 164" stroke="#B6AAA0" stroke-width="0.9" stroke-linecap="round"/>
+              </g>
+
+              <!-- Extra Plush Cloud-Like Neck Ruff / Mane (signature feature of reference cat!) -->
+              <path d="M44 108 C38 118, 46 130, 58 131 C62 138, 76 141, 88 142 C100 141, 114 138, 118 131 C130 130, 138 118, 132 108 C126 102, 112 106, 88 106 C64 106, 50 102, 44 108 Z"
+                    fill="url(#catManeFur)" stroke="#C6BCB2" stroke-width="1.15" stroke-linejoin="round"/>
+              <!-- Soft fluffy chest fur strokes -->
+              <path d="M68 128 Q74 135 80 131 M96 131 Q102 135 108 128 M82 133 Q88 139 94 133"
+                    stroke="#D4C9BE" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Head Group (tilts gently on encourage / reacts on hover) -->
+            <g class="cat-head-group">
+              <!-- Left Pointed Ear with Dark Tip & Lynx Ear Tuft -->
+              <g class="cat-ear-left">
+                <path d="M52 72 L38 30 L74 52 Z" fill="url(#catEarOuter)" stroke="#756A61" stroke-width="1.3" stroke-linejoin="round"/>
+                <!-- Dark ear tip tuft -->
+                <path d="M38 30 L33 23 L42 29 Z" fill="#443D38"/>
+                <!-- Inner soft pink-cream ear + wispy white ear furnishings -->
+                <path d="M53 66 L44 39 L67 54 Z" fill="url(#catEarInner)"/>
+                <path d="M48 56 Q56 54 62 58 M50 61 Q57 60 63 63" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+              </g>
+
+              <!-- Right Pointed Ear with Dark Tip & Lynx Ear Tuft -->
+              <g class="cat-ear-right">
+                <path d="M124 72 L138 30 L102 52 Z" fill="url(#catEarOuter)" stroke="#756A61" stroke-width="1.3" stroke-linejoin="round"/>
+                <!-- Dark ear tip tuft -->
+                <path d="M138 30 L143 23 L134 29 Z" fill="#443D38"/>
+                <!-- Inner soft pink-cream ear + wispy white ear furnishings -->
+                <path d="M123 66 L132 39 L109 54 Z" fill="url(#catEarInner)"/>
+                <path d="M128 56 Q120 54 114 58 M126 61 Q119 60 113 63" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+              </g>
+
+              <!-- Fluffy Wide-Cheeked Head Base -->
+              <path d="M42 84 C40 60, 58 46, 88 46 C118 46, 136 60, 134 84 C140 94, 136 108, 122 114 C112 120, 100 122, 88 122 C76 122, 64 120, 54 114 C40 108, 36 94, 42 84 Z"
+                    fill="url(#catHeadFur)" stroke="#9D9187" stroke-width="1.35"/>
+
+              <!-- Fluffy Cheek Fur Tufts on Left & Right -->
+              <path d="M41 88 L35 92 L41 96 L36 102 L46 106" fill="#F9F5EE" stroke="#B6ABA0" stroke-width="1.1" stroke-linejoin="round"/>
+              <path d="M135 88 L141 92 L135 96 L140 102 L130 106" fill="#F9F5EE" stroke="#B6ABA0" stroke-width="1.1" stroke-linejoin="round"/>
+
+              <!-- Signature Brownish-Gray Tabby Forehead "M" Markings (matching reference photo!) -->
+              <g fill="none" stroke="url(#catTabbyGrad)" stroke-linecap="round">
+                <!-- Center vertical stripes of the M -->
+                <path d="M88 49 Q88 58 88 67" stroke-width="3.4" opacity="0.82"/>
+                <path d="M80 51 Q82 60 83 69" stroke-width="2.9" opacity="0.78"/>
+                <path d="M96 51 Q94 60 93 69" stroke-width="2.9" opacity="0.78"/>
+                <!-- Outer curved arches of the M -->
+                <path d="M72 55 Q74 63 72 71" stroke-width="2.4" opacity="0.68"/>
+                <path d="M104 55 Q102 63 104 71" stroke-width="2.4" opacity="0.68"/>
+              </g>
+
+              <!-- Subtle Tabby Cheek & Eye-Corner Streaks -->
+              <g fill="none" stroke="#8F847B" stroke-linecap="round" opacity="0.58">
+                <path d="M52 82 Q57 81 62 84" stroke-width="2.2"/>
+                <path d="M49 91 Q56 89 63 91" stroke-width="1.8"/>
+                <path d="M124 82 Q119 81 114 84" stroke-width="2.2"/>
+                <path d="M127 91 Q120 89 113 91" stroke-width="1.8"/>
+              </g>
+
+              <!-- Soft Smoky-Taupe Shading on Nose Bridge (just like reference photo) -->
+              <ellipse cx="88" cy="91" rx="10" ry="7.5" fill="#9E9389" opacity="0.34"/>
+
+              <!-- Soft Cream Muzzle Pads -->
+              <ellipse cx="80" cy="104" rx="11" ry="8.5" fill="#FFFDF9" opacity="0.92"/>
+              <ellipse cx="96" cy="104" rx="11" ry="8.5" fill="#FFFDF9" opacity="0.92"/>
+              <!-- Tiny whisker pad dots -->
+              <g fill="#A89D93" opacity="0.55">
+                <circle cx="75" cy="103" r="0.9"/><circle cx="72" cy="105.5" r="0.9"/><circle cx="77" cy="106.5" r="0.9"/>
+                <circle cx="101" cy="103" r="0.9"/><circle cx="104" cy="105.5" r="0.9"/><circle cx="99" cy="106.5" r="0.9"/>
+              </g>
+
+              <!-- Soft Pastel Blush (shows stronger on happy/encourage) -->
+              <ellipse class="cat-blush" cx="58" cy="97" rx="9" ry="5.5" fill="url(#catBlush)"/>
+              <ellipse class="cat-blush" cx="118" cy="97" rx="9" ry="5.5" fill="url(#catBlush)"/>
+
+              <!-- EYES: 3 Swap-Layers for Idle/Excited (Round), Happy (Curved ^ ^), Sleepy (Closed u u) -->
+              <!-- 1) Normal / Excited Big Round Dark Glossy Eyes -->
+              <g class="cat-eyes-open">
+                <!-- Subtle dark lash liner -->
+                <path d="M58 80 Q68 72 78 81" stroke="#473E3A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M98 81 Q108 72 118 80" stroke="#473E3A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <!-- Left Eye -->
+                <g class="cat-eye-ball">
+                  <ellipse cx="68" cy="84" rx="9.5" ry="10" fill="url(#catEyeDark)"/>
+                  <circle cx="65" cy="80.5" r="3.1" fill="#FFFFFF"/>
+                  <circle cx="71.5" cy="87.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                </g>
+                <!-- Right Eye -->
+                <g class="cat-eye-ball">
+                  <ellipse cx="108" cy="84" rx="9.5" ry="10" fill="url(#catEyeDark)"/>
+                  <circle cx="105" cy="80.5" r="3.1" fill="#FFFFFF"/>
+                  <circle cx="111.5" cy="87.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                </g>
+              </g>
+
+              <!-- 2) Happy Curved Eyes (^ ^) -->
+              <g class="cat-eyes-happy" opacity="0" fill="none" stroke="#3F3430" stroke-width="3" stroke-linecap="round">
+                <path d="M59 86 Q68 76 77 86"/>
+                <path d="M99 86 Q108 76 117 86"/>
+              </g>
+
+              <!-- 3) Sleepy Peaceful Closed Eyes (- -) -->
+              <g class="cat-eyes-sleepy" opacity="0" fill="none" stroke="#5A4E48" stroke-width="2.5" stroke-linecap="round">
+                <path d="M59 85 Q68 87.5 77 85"/>
+                <path d="M99 85 Q108 87.5 117 85"/>
+              </g>
+
+              <!-- 4) Playful Wink Eyes (Left Open Glossy + Right Cheeky Curved Wink) -->
+              <g class="cat-eyes-wink" opacity="0">
+                <path d="M58 80 Q68 72 78 81" stroke="#473E3A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <ellipse cx="68" cy="84" rx="9.5" ry="10" fill="url(#catEyeDark)"/>
+                <circle cx="65" cy="80.5" r="3.1" fill="#FFFFFF"/>
+                <circle cx="71.5" cy="87.5" r="1.4" fill="#FFFFFF" opacity="0.85"/>
+                <path d="M99 86 Q108 77 117 86" fill="none" stroke="#3F3430" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <!-- Small Grayish-Brown Nose with Subtle Rosy-Pink Center -->
+              <path d="M83 96.5 C83 95, 93 95, 93 96.5 C93 99.2, 89.6 102, 88 102 C86.4 102, 83 99.2, 83 96.5 Z"
+                    fill="url(#catNoseGrad)" stroke="#4C3B38" stroke-width="1"/>
+              <!-- Tiny specular dot on nose -->
+              <ellipse cx="86.5" cy="97.2" rx="1.5" ry="0.8" fill="#F2CBC9" opacity="0.7"/>
+
+              <!-- Cute Little Mouth -->
+              <path class="cat-mouth-default" d="M88 102 L88 105.5 M88 105.5 Q84 109.5 80.5 107 M88 105.5 Q92 109.5 95.5 107"
+                    fill="none" stroke="#5A4A45" stroke-width="1.45" stroke-linecap="round"/>
+
+              <!-- Long Delicate Thin White Whiskers -->
+              <g class="cat-whiskers" stroke="#FFFFFF" stroke-linecap="round" opacity="0.92">
+                <!-- Left whiskers -->
+                <path d="M68 101 Q44 98 20 102" stroke-width="1.2"/>
+                <path d="M68 104 Q43 106 18 113" stroke-width="1.15"/>
+                <path d="M70 107 Q48 113 26 123" stroke-width="1.05"/>
+                <!-- Right whiskers -->
+                <path d="M108 101 Q132 98 156 102" stroke-width="1.2"/>
+                <path d="M108 104 Q133 106 158 113" stroke-width="1.15"/>
+                <path d="M106 107 Q128 113 150 123" stroke-width="1.05"/>
+                <!-- Tiny white brow whiskers -->
+                <path d="M68 68 Q62 60 56 57" stroke-width="0.95" opacity="0.8"/>
+                <path d="M108 68 Q114 60 120 57" stroke-width="0.95" opacity="0.8"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Compact Restore Pill (shown only when user hides the cat) -->
+    <button
+      type="button"
+      id="cat-restore-pill"
+      hidden
+      class="cat-restore-pill outline-none focus:outline-none"
+      title="Munculkan kembali kucing pendamping"
+      aria-label="Munculkan kembali maskot kucing"
+    >
+      <span aria-hidden="true">🐾</span>
+      <span class="text-[0.7rem] font-bold">Meow</span>
+    </button>
+  </aside>
+
   <!-- Persistent Toast Notifications Region -->
   <div id="toast-region" class="toast-region" role="region" aria-label="Notifikasi"></div>
 

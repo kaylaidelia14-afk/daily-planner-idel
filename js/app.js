@@ -135,6 +135,7 @@
       input.value = '';
       input.type = 'password';
       toggleBtn.textContent = '👁️';
+      CatMascot.syncVisibility();
       Toast.show('Selamat datang kembali di Daily Planner 2027! 🌸', { tone: 'sage' });
     }
 
@@ -145,6 +146,7 @@
       appShell.classList.add('opacity-0', 'pointer-events-none');
       errorEl.textContent = '';
       input.value = '';
+      CatMascot.syncVisibility();
       setTimeout(() => input.focus(), 120);
     }
 
@@ -883,6 +885,11 @@
         if (nextMood) {
           const obj = UI.MOODS.find((m) => m.id === nextMood);
           Toast.show(`Mood hari ini dicatat: ${obj.label} ${obj.emoji}`, { icon: '💗' });
+          if (nextMood === 'senang' || nextMood === 'bersemangat' || nextMood === 'tenang') {
+            CatMascot.reactHappy();
+          } else if (nextMood === 'sedih' || nextMood === 'lelah') {
+            CatMascot.reactEncourage('Meow~ Istirahat sebentar ya, kamu udah hebat hari ini 🤍🐾');
+          }
         }
       });
     });
@@ -919,6 +926,7 @@
       chk.addEventListener('change', () => {
         Store.toggleAgenda(appState.selectedDate, chk.dataset.toggleAgenda);
         renderAgendas();
+        if (chk.checked) CatMascot.reactHappy();
       });
     });
 
@@ -968,6 +976,7 @@
         Store.toggleHabit(appState.selectedDate, chk.dataset.toggleHabit);
         renderHabits();
         Toast.show('Progres tracker harian diperbarui 🌿', { tone: 'sage' });
+        if (chk.checked) CatMascot.reactHappy();
       });
     });
 
@@ -1617,6 +1626,7 @@
         const res = Store.toggleDebtPaid(chk.dataset.toggleDebt);
         renderDebts();
         if (res.debt) {
+          if (res.debt.paid) CatMascot.reactHappy();
           Toast.show(
             res.debt.paid
               ? `Alhamdulillah, catatan dengan ${res.debt.person} ditandai Lunas! ✨`
@@ -1699,6 +1709,7 @@
         renderIbadah();
         renderHomeSummaries();
         Toast.show('Checklist ibadah diperbarui 🕌', { tone: 'sage' });
+        if (chk.checked) CatMascot.reactHappy();
       });
     });
 
@@ -1791,6 +1802,7 @@
         Store.updateGoal(chk.dataset.toggleGoal, { done: chk.checked });
         renderGoals();
         renderHomeSummaries();
+        if (chk.checked) CatMascot.reactHappy();
         Toast.show(chk.checked ? 'Yeay! Satu goal 2027 tercapai! 🎉' : 'Status goal diperbarui.', { tone: 'sage' });
       });
     });
@@ -1973,6 +1985,7 @@
         const res = Store.toggleCareerTaskDone(chk.dataset.toggleCareer);
         renderCareer();
         if (res.task) {
+          if (res.task.done) CatMascot.reactHappy();
           Toast.show(
             res.task.done
               ? `"${res.task.title}" ditandai selesai! ✨`
@@ -2066,6 +2079,9 @@
         const meta = UI.THESIS_MOODS.find((m) => m.id === nextVal);
         if (meta && meta.needsMotivation) {
           showThesisMotivation({ openPopup: true });
+          CatMascot.reactEncourage('Meow... pelan-pelan ya! Tulis 1 kalimat aja dulu, kamu udah hebat kok 🌷🐾');
+        } else if (meta && meta.id === 'semangat') {
+          CatMascot.reactHappy();
         }
         renderThesis();
         if (meta && !meta.needsMotivation) {
@@ -2101,6 +2117,7 @@
         Store.toggleThesisRevision(chk.dataset.toggleRev);
         renderThesis();
         Toast.show('Progres revisi diperbarui ✨', { tone: 'sage' });
+        if (chk.checked) CatMascot.reactHappy();
       });
     });
 
@@ -2270,6 +2287,9 @@
           const meta = UI.READING_MOODS.find((m) => m.id === nextVal);
           if (meta && meta.needsMotivation) {
             showReadingMotivation();
+            CatMascot.reactEncourage('Meow~ Yuk buka 1 halaman dulu buat versi terbaikmu di 2027! 🌱🐾');
+          } else if (meta && meta.id === 'semangat') {
+            CatMascot.reactHappy();
           }
           renderReading();
           if (meta && !meta.needsMotivation) {
@@ -2969,6 +2989,212 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+   * Floating Interactive Cat Mascot Controller
+   * ------------------------------------------------------------------------ */
+  const CatMascot = (() => {
+    let baseMood = 'idle';      // 'idle' | 'happy' | 'wink' | 'sleepy' | 'encourage'
+    let hovering = false;
+    let bubbleVisible = false;
+    let moodResetTimer = null;
+    let bubbleAutoTimer = null;
+    let idleSleepTimer = null;
+    let lastQuoteIdx = -1;
+    let lastClickMoodIdx = -1;
+    const SLEEP_DELAY_MS = 35000;
+
+    const SWEET_QUOTES = [
+      'Meow! Semangat terus ya hari ini~ 🐾',
+      'Jangan lupa minum air putih dulu! 💧',
+      'Kamu udah keren banget sejauh ini. ✨',
+      'Purr... pelan-pelan aja, nggak usah buru-buru. 🌿',
+      'Ayo selesaikan satu tugas kecil lagi! 🎀',
+      'Istirahat sebentar juga nggak apa-apa kok. 🤍',
+      'Meow~ Aku bangga banget sama usahamu hari ini! 💕',
+      'Tarik napas pelan, senyum tipis dulu ya~ 🌸'
+    ];
+
+    const CLICK_EXPRESSIONS = ['wink', 'happy', 'encourage'];
+
+    function pickNextIndex(len, lastIdx) {
+      if (len <= 1) return 0;
+      let idx = Math.floor(Math.random() * len);
+      if (idx === lastIdx) idx = (idx + 1) % len;
+      return idx;
+    }
+
+    function applyVisualMood() {
+      const stage = $('cat-mascot-stage');
+      if (!stage) return;
+      // Let active click/reaction expressions (happy, wink, encourage) shine even while cursor is still on the cat
+      const effective = hovering && (baseMood === 'idle' || baseMood === 'sleepy') ? 'excited' : baseMood;
+      stage.dataset.mood = effective;
+    }
+
+    function bounce() {
+      const btn = $('cat-mascot-btn');
+      if (!btn) return;
+      btn.classList.remove('cat-bounce');
+      void btn.offsetWidth;
+      btn.classList.add('cat-bounce');
+    }
+
+    function resetIdleSleepTimer() {
+      clearTimeout(idleSleepTimer);
+      if (baseMood === 'sleepy') {
+        baseMood = 'idle';
+        applyVisualMood();
+      }
+      idleSleepTimer = setTimeout(() => {
+        if (!appState.unlocked || bubbleVisible || hovering) return;
+        if (baseMood === 'idle') {
+          baseMood = 'sleepy';
+          applyVisualMood();
+        }
+      }, SLEEP_DELAY_MS);
+    }
+
+    function setMood(mood, durationMs = 0) {
+      clearTimeout(moodResetTimer);
+      baseMood = mood;
+      applyVisualMood();
+      if (durationMs > 0) {
+        moodResetTimer = setTimeout(() => {
+          baseMood = 'idle';
+          applyVisualMood();
+          resetIdleSleepTimer();
+        }, durationMs);
+      }
+    }
+
+    function hideBubble() {
+      const bubble = $('cat-speech-bubble');
+      clearTimeout(bubbleAutoTimer);
+      if (bubble) bubble.hidden = true;
+      bubbleVisible = false;
+      resetIdleSleepTimer();
+    }
+
+    function showBubble(text, autoHideMs = 4000) {
+      const bubble = $('cat-speech-bubble');
+      const textEl = $('cat-bubble-text');
+      if (!bubble || !textEl) return;
+
+      clearTimeout(bubbleAutoTimer);
+      textEl.textContent = text;
+      bubble.hidden = true;
+      void bubble.offsetWidth;
+      bubble.hidden = false;
+      bubbleVisible = true;
+
+      if (autoHideMs > 0) {
+        bubbleAutoTimer = setTimeout(hideBubble, autoHideMs);
+      }
+    }
+
+    function handleCatClick() {
+      lastQuoteIdx = pickNextIndex(SWEET_QUOTES.length, lastQuoteIdx);
+      lastClickMoodIdx = pickNextIndex(CLICK_EXPRESSIONS.length, lastClickMoodIdx);
+      const chosenMood = CLICK_EXPRESSIONS[lastClickMoodIdx];
+      const chosenQuote = SWEET_QUOTES[lastQuoteIdx];
+
+      bounce();
+      setMood(chosenMood, 3800);
+      showBubble(chosenQuote, 3800);
+    }
+
+    function syncVisibility() {
+      const widget = $('cat-mascot-widget');
+      const stage = $('cat-mascot-stage');
+      const restorePill = $('cat-restore-pill');
+      if (!widget || !stage || !restorePill) return;
+
+      if (!appState.unlocked) {
+        widget.hidden = true;
+        return;
+      }
+      widget.hidden = false;
+      const isHidden = Boolean(Store.getSettings().catMascotHidden);
+      stage.hidden = isHidden;
+      restorePill.hidden = !isHidden;
+      if (isHidden) {
+        hideBubble();
+      }
+    }
+
+    function init() {
+      const btn = $('cat-mascot-btn');
+      const hideBtn = $('cat-toggle-hide');
+      const restorePill = $('cat-restore-pill');
+      if (!btn) return;
+
+      syncVisibility();
+      resetIdleSleepTimer();
+
+      // Wake up from sleepy on any user activity
+      ['pointerdown', 'keydown', 'scroll', 'input'].forEach((evt) => {
+        window.addEventListener(evt, resetIdleSleepTimer, { passive: true });
+      });
+
+      // Hover -> Excited / Surprised (wider round eyes + ears perked up)
+      btn.addEventListener('pointerenter', () => {
+        hovering = true;
+        if (baseMood === 'sleepy') baseMood = 'idle';
+        applyVisualMood();
+      });
+      btn.addEventListener('pointerleave', () => {
+        hovering = false;
+        applyVisualMood();
+        resetIdleSleepTimer();
+      });
+
+      // Click -> Bounce + random expression (wink / happy / tilt) + instant auto-hiding sweet quote
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleCatClick();
+      });
+
+      // Hide / Show Toggle persisted in localStorage
+      if (hideBtn) {
+        hideBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          Store.updateSettings({ catMascotHidden: true });
+          syncVisibility();
+        });
+      }
+      if (restorePill) {
+        restorePill.addEventListener('click', () => {
+          Store.updateSettings({ catMascotHidden: false });
+          syncVisibility();
+          bounce();
+          setMood('happy', 2600);
+          resetIdleSleepTimer();
+        });
+      }
+    }
+
+    return {
+      init,
+      syncVisibility,
+      reactHappy(optionalMsg = '') {
+        if (!appState.unlocked || Store.getSettings().catMascotHidden) return;
+        bounce();
+        setMood('happy', 4200);
+        if (optionalMsg) {
+          showBubble(optionalMsg, 3800);
+        }
+      },
+      reactEncourage(msg) {
+        if (!appState.unlocked || Store.getSettings().catMascotHidden) return;
+        setMood('encourage', 6000);
+        showBubble(
+          msg || 'Purr... pelan-pelan aja, istirahat sebentar juga nggak apa-apa kok. 🤍',
+          5200
+        );
+      }
+    };
+  })();
+
   function init() {
     UI.setupDialogFallbacks();
     populateStaticSelects();
@@ -2977,6 +3203,7 @@
     initTabs();
     initKeychainPhysics();
     bindGlobalEvents();
+    CatMascot.init();
     renderDateContext();
     renderHome();
     renderGoals();

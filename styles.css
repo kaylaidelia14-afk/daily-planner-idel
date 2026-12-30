@@ -923,24 +923,24 @@ dialog.coquette-dialog::backdrop {
    ========================================================================== */
 .toast-region {
   position: fixed;
-  right: 1rem;
+  left: calc(var(--lace-width) + 1rem);
   bottom: 1rem;
   z-index: 120;
   display: flex;
   flex-direction: column-reverse;
   gap: 0.55rem;
-  max-width: min(92vw, 340px);
+  max-width: min(86vw, 340px);
   pointer-events: none;
 }
 
 .toast-item {
   position: fixed;
-  right: 1rem;
+  left: calc(var(--lace-width) + 1rem);
   bottom: 1rem;
-  left: auto;
+  right: auto;
   top: auto;
   margin: 0;
-  max-width: min(92vw, 340px);
+  max-width: min(86vw, 340px);
   padding: 0.72rem 0.9rem;
   border-radius: 1rem;
   border: 1px solid rgba(232, 185, 193, 0.72);
@@ -1334,4 +1334,311 @@ dialog.coquette-dialog::backdrop {
 
 .sticker-picker-thumb img.sticker-img-jpg {
   mix-blend-mode: multiply;
+}
+
+/* ==========================================================================
+   Floating Interactive Cat Mascot (Fluffy Tabby Companion)
+   ========================================================================== */
+.cat-mascot-widget {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.9rem;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.cat-mascot-widget > * {
+  pointer-events: auto;
+}
+
+.cat-mascot-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cat-mascot-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: block;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat-mascot-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.cat-mascot-btn.cat-bounce {
+  animation: catClickBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cat-mascot-svg {
+  display: block;
+  width: 118px;
+  height: 118px;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .cat-mascot-widget {
+    right: 0.65rem;
+    bottom: 0.65rem;
+  }
+  .cat-mascot-svg {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Discreet Hide / Restore controls */
+.cat-hide-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(232, 185, 193, 0.72);
+  color: #7B6C65;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(92, 68, 58, 0.14);
+  opacity: 0.72;
+  transition: opacity 0.18s ease, background-color 0.18s ease, transform 0.16s ease;
+}
+
+.cat-mascot-stage:hover .cat-hide-btn,
+.cat-hide-btn:focus-visible {
+  opacity: 1;
+}
+.cat-hide-btn:hover {
+  background: #F9ECEE;
+  color: #8A4654;
+  transform: scale(1.08);
+}
+
+.cat-restore-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 9999px;
+  background: rgba(255, 253, 248, 0.94);
+  border: 1px solid rgba(232, 185, 193, 0.78);
+  color: #5E4A44;
+  box-shadow: 0 8px 20px -8px rgba(100, 72, 64, 0.32);
+  backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.cat-restore-pill:hover {
+  background: #F9ECEE;
+  transform: translateY(-2px);
+}
+.cat-restore-pill[hidden],
+.cat-mascot-stage[hidden],
+.cat-speech-bubble[hidden] {
+  display: none !important;
+}
+
+/* Speech Bubble (compact auto-hiding bubble for sweet random quotes) */
+.cat-speech-bubble {
+  position: relative;
+  max-width: min(82vw, 236px);
+  padding: 0.62rem 0.9rem;
+  border-radius: 1.15rem 1.15rem 0.4rem 1.15rem;
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 185, 193, 0.78);
+  box-shadow: 0 14px 28px -10px rgba(96, 68, 60, 0.26), 0 3px 8px -2px rgba(158, 179, 156, 0.18);
+  animation: catBubblePop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cat-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  right: 36px;
+  width: 13px;
+  height: 13px;
+  background: rgba(255, 253, 248, 0.96);
+  border-right: 1px solid rgba(232, 185, 193, 0.78);
+  border-bottom: 1px solid rgba(232, 185, 193, 0.78);
+  transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Cat SVG Animations & Mood Expressions
+   ========================================================================== */
+.cat-tail {
+  transform-origin: 126px 142px;
+}
+.cat-ear-left {
+  transform-origin: 54px 66px;
+}
+.cat-ear-right {
+  transform-origin: 122px 66px;
+}
+.cat-head-group {
+  transform-origin: 88px 104px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cat-eye-ball {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.22s ease;
+}
+.cat-body-group {
+  transform-origin: 88px 150px;
+}
+.cat-blush {
+  opacity: 0.45;
+  transition: opacity 0.28s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cat-tail {
+    animation: catTailSway 3.6s ease-in-out infinite;
+  }
+  .cat-body-group {
+    animation: catBreath 3.8s ease-in-out infinite;
+  }
+  .cat-mascot-stage[data-mood="idle"] .cat-eye-ball,
+  .cat-mascot-stage[data-mood="encourage"] .cat-eye-ball {
+    animation: catEyeBlink 4.8s ease-in-out infinite;
+  }
+  .cat-mascot-stage[data-mood="idle"] .cat-ear-left {
+    animation: catEarTwitchL 6.4s ease-in-out infinite;
+  }
+  .cat-mascot-stage[data-mood="idle"] .cat-ear-right {
+    animation: catEarTwitchR 7.8s ease-in-out -2.2s infinite;
+  }
+}
+
+/* Mood: HAPPY (curved joyful eyes ^ ^ + floating hearts & star + rosy cheeks) */
+.cat-mascot-stage[data-mood="happy"] .cat-eyes-open { opacity: 0; }
+.cat-mascot-stage[data-mood="happy"] .cat-eyes-happy { opacity: 1; }
+.cat-mascot-stage[data-mood="happy"] .cat-blush { opacity: 0.95; }
+.cat-mascot-stage[data-mood="happy"] .cat-head-group { transform: translateY(-2px) rotate(2deg); }
+.cat-mascot-stage[data-mood="happy"] .cat-fx-hearts { opacity: 1; }
+.cat-mascot-stage[data-mood="happy"] .cat-heart-1 { animation: catFloatUp 1.6s ease-in-out infinite; }
+.cat-mascot-stage[data-mood="happy"] .cat-heart-2 { animation: catFloatUp 1.6s ease-in-out 0.45s infinite; }
+.cat-mascot-stage[data-mood="happy"] .cat-star-1 { animation: catFloatUp 1.6s ease-in-out 0.25s infinite; }
+
+/* Mood: WINK (playful single-eye wink + slight head tilt + sparkle + blush) */
+.cat-mascot-stage[data-mood="wink"] .cat-eyes-open { opacity: 0; }
+.cat-mascot-stage[data-mood="wink"] .cat-eyes-wink { opacity: 1; }
+.cat-mascot-stage[data-mood="wink"] .cat-head-group { transform: rotate(5deg) translateY(-1px); }
+.cat-mascot-stage[data-mood="wink"] .cat-blush { opacity: 0.88; }
+.cat-mascot-stage[data-mood="wink"] .cat-fx-sparkle { opacity: 1; }
+.cat-mascot-stage[data-mood="wink"] .cat-tail { animation-duration: 2.1s; }
+
+/* Mood: SLEEPY (closed peaceful eyes - - + floating Zzz + slower tail) */
+.cat-mascot-stage[data-mood="sleepy"] .cat-eyes-open { opacity: 0; }
+.cat-mascot-stage[data-mood="sleepy"] .cat-eyes-sleepy { opacity: 1; }
+.cat-mascot-stage[data-mood="sleepy"] .cat-head-group { transform: translateY(3px) rotate(3deg); }
+.cat-mascot-stage[data-mood="sleepy"] .cat-tail { animation-duration: 6.5s; }
+.cat-mascot-stage[data-mood="sleepy"] .cat-fx-zzz { opacity: 1; }
+.cat-mascot-stage[data-mood="sleepy"] .cat-z-1 { animation: catZzzFloat 2.4s ease-in-out infinite; }
+.cat-mascot-stage[data-mood="sleepy"] .cat-z-2 { animation: catZzzFloat 2.4s ease-in-out 0.6s infinite; }
+.cat-mascot-stage[data-mood="sleepy"] .cat-z-3 { animation: catZzzFloat 2.4s ease-in-out 1.2s infinite; }
+
+/* Mood: EXCITED (wider sparkly eyes + ears perked up on hover) */
+.cat-mascot-stage[data-mood="excited"] .cat-eye-ball { transform: scale(1.13); }
+.cat-mascot-stage[data-mood="excited"] .cat-ear-left { transform: rotate(-6deg) translateY(-2px); }
+.cat-mascot-stage[data-mood="excited"] .cat-ear-right { transform: rotate(6deg) translateY(-2px); }
+.cat-mascot-stage[data-mood="excited"] .cat-fx-sparkle { opacity: 1; }
+.cat-mascot-stage[data-mood="excited"] .cat-blush { opacity: 0.78; }
+.cat-mascot-stage[data-mood="excited"] .cat-tail { animation-duration: 1.9s; }
+
+/* Mood: ENCOURAGE (warm comforting head tilt + sparkle + gentle blush) */
+.cat-mascot-stage[data-mood="encourage"] .cat-head-group { transform: rotate(-8.5deg) translateY(1px); }
+.cat-mascot-stage[data-mood="encourage"] .cat-blush { opacity: 0.88; }
+.cat-mascot-stage[data-mood="encourage"] .cat-fx-sparkle { opacity: 1; }
+.cat-mascot-stage[data-mood="encourage"] .cat-ear-left { transform: rotate(-4deg); }
+.cat-mascot-stage[data-mood="encourage"] .cat-ear-right { transform: rotate(3deg); }
+
+@keyframes catTailSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes catBreath {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.022); }
+}
+
+@keyframes catEyeBlink {
+  0%, 44%, 49%, 94%, 100% { transform: scaleY(1); }
+  46.5%, 96.5% { transform: scaleY(0.08); }
+}
+
+@keyframes catEarTwitchL {
+  0%, 84%, 92%, 100% { transform: rotate(0deg); }
+  87% { transform: rotate(-9deg); }
+  90% { transform: rotate(2deg); }
+}
+
+@keyframes catEarTwitchR {
+  0%, 88%, 96%, 100% { transform: rotate(0deg); }
+  91% { transform: rotate(8deg); }
+  94% { transform: rotate(-2deg); }
+}
+
+@keyframes catClickBounce {
+  0% { transform: scale(1) translateY(0); }
+  30% { transform: scale(1.08, 0.92) translateY(2px); }
+  60% { transform: scale(0.96, 1.07) translateY(-9px); }
+  82% { transform: scale(1.02, 0.98) translateY(0); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes catBubblePop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes catFloatUp {
+  0% { transform: translateY(4px) scale(0.85); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(-14px) scale(1.1); opacity: 0; }
+}
+
+@keyframes catZzzFloat {
+  0% { transform: translate(0, 6px) scale(0.8); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: translate(7px, -13px) scale(1.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-tail,
+  .cat-body-group,
+  .cat-eye-ball,
+  .cat-ear-left,
+  .cat-ear-right,
+  .cat-mascot-btn.cat-bounce,
+  .cat-speech-bubble {
+    animation: none !important;
+  }
 }

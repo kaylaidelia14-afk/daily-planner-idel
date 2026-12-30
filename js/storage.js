@@ -166,6 +166,7 @@
       settings: {
         customCursor: true,
         keychainSway: true,
+        catMascotHidden: false,
         ownerName: 'Kamu'
       },
       keychain: {
