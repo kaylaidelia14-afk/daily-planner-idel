@@ -1,0 +1,1337 @@
+/* ==========================================================================
+   Daily Planner 2027 — Vintage Floral & Lace Stylesheet
+   Palette:
+     Warm Cream Linen: #F9F6EE
+     Ivory Card:       #FFFDF8
+     Sage Green:       #9EB39C (deep: #6C846A, soft: #DCE6DA)
+     Dusty Pink:       #E8B9C1 (deep: #C57E8D, soft: #F7E5E8)
+     Cocoa Ink:        #4E433E (muted: #7C6E68)
+     Antique Gold:     #CFAF7E
+   ========================================================================== */
+
+:root {
+  --linen: #F9F6EE;
+  --ivory: #FFFDF8;
+  --sage: #9EB39C;
+  --sage-deep: #5E765C;
+  --sage-soft: #E6EEE4;
+  --pink: #E8B9C1;
+  --pink-deep: #BD6F7F;
+  --pink-soft: #F9ECEE;
+  --gold: #CFAF7E;
+  --ink: #4A3F3A;
+  --ink-muted: #7B6C65;
+  --border-lace: rgba(232, 185, 193, 0.55);
+  --shadow-soft: 0 10px 30px -12px rgba(124, 96, 86, 0.14), 0 2px 8px -2px rgba(158, 179, 156, 0.12);
+  --shadow-hover: 0 16px 36px -12px rgba(189, 111, 127, 0.18), 0 4px 12px -2px rgba(158, 179, 156, 0.16);
+  --lace-width: 34px;
+
+  /* Custom bow cursors (SVG data URIs — no external files needed) */
+  --cursor-bow-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='rotate(-14 12 12)'%3E%3Cpath d='M11.6 11.4 C8.4 6.8, 3 7.5, 4 11.6 C5 15.6, 9.6 13.8, 11.6 11.4 Z' fill='%23E8B9C1' stroke='%239B5A68' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M12.4 11.4 C15.6 6.8, 21 7.5, 20 11.6 C19 15.6, 14.4 13.8, 12.4 11.4 Z' fill='%23E8B9C1' stroke='%239B5A68' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M11.1 13.1 L7.8 19.6 L10.3 18.5 L12 13.9 Z' fill='%23E8B9C1' stroke='%239B5A68' stroke-width='1.05' stroke-linejoin='round'/%3E%3Cpath d='M12.9 13.1 L16.2 19.6 L13.7 18.5 L12 13.9 Z' fill='%23E8B9C1' stroke='%239B5A68' stroke-width='1.05' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='11.6' r='2.45' fill='%23F9ECEE' stroke='%239B5A68' stroke-width='1.15'/%3E%3Ccircle cx='11.2' cy='10.9' r='0.65' fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E") 11 9, auto;
+  --cursor-bow-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-10 16 16)'%3E%3Cpath d='M15.4 15.2 C10.6 8.6, 3 9.4, 4.4 15.4 C5.8 21.4, 12.6 18.6, 15.4 15.2 Z' fill='%239EB39C' stroke='%234A6148' stroke-width='1.35' stroke-linejoin='round'/%3E%3Cpath d='M16.6 15.2 C21.4 8.6, 29 9.4, 27.6 15.4 C26.2 21.4, 19.4 18.6, 16.6 15.2 Z' fill='%239EB39C' stroke='%234A6148' stroke-width='1.35' stroke-linejoin='round'/%3E%3Cpath d='M14.7 17.6 L10.2 26.8 L13.7 25.3 L15.8 18.8 Z' fill='%239EB39C' stroke='%234A6148' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M17.3 17.6 L21.8 26.8 L18.3 25.3 L16.2 18.8 Z' fill='%239EB39C' stroke='%234A6148' stroke-width='1.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='15.4' r='3.3' fill='%23E8B9C1' stroke='%234A6148' stroke-width='1.35'/%3E%3Ccircle cx='15' cy='14.4' r='0.95' fill='%23FFFFFF'/%3E%3Cpath d='M25.5 4.5 L26.3 6.8 L28.5 7.5 L26.3 8.2 L25.5 10.5 L24.7 8.2 L22.5 7.5 L24.7 6.8 Z' fill='%23E8B9C1' stroke='%239B5A68' stroke-width='0.6'/%3E%3C/g%3E%3C/svg%3E") 14 11, pointer;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --lace-width: 18px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background-color: var(--linen);
+}
+
+/* Warm Cream Linen Background with scattered mini pink flowers & sage leaves */
+body {
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--linen);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3Cg id='rose'%3E%3Ccircle cx='0' cy='-5.5' r='4.2' fill='%23E8B9C1' fill-opacity='0.34'/%3E%3Ccircle cx='5.2' cy='-1.7' r='4.2' fill='%23ECC4CB' fill-opacity='0.32'/%3E%3Ccircle cx='3.2' cy='4.5' r='4.2' fill='%23E8B9C1' fill-opacity='0.30'/%3E%3Ccircle cx='-3.2' cy='4.5' r='4.2' fill='%23ECC4CB' fill-opacity='0.32'/%3E%3Ccircle cx='-5.2' cy='-1.7' r='4.2' fill='%23E8B9C1' fill-opacity='0.34'/%3E%3Ccircle cx='0' cy='0' r='2.3' fill='%23D9A68E' fill-opacity='0.38'/%3E%3C/g%3E%3Cg id='leaf'%3E%3Cpath d='M0 0 C5 -7, 13 -7, 16 0 C13 7, 5 7, 0 0 Z' fill='%239EB39C' fill-opacity='0.26'/%3E%3Cpath d='M1 0 L14 0' stroke='%237D957B' stroke-opacity='0.22' stroke-width='0.7'/%3E%3C/g%3E%3Cg id='bud'%3E%3Ccircle cx='0' cy='0' r='2.8' fill='%23E8B9C1' fill-opacity='0.32'/%3E%3Ccircle cx='2.5' cy='-1.5' r='1.8' fill='%23F1CFD5' fill-opacity='0.38'/%3E%3C/g%3E%3C/defs%3E%3C!-- subtle linen weave --%3E%3Cpath d='M0 22 H220 M0 66 H220 M0 110 H220 M0 154 H220 M0 198 H220 M22 0 V220 M66 0 V220 M110 0 V220 M154 0 V220 M198 0 V220' stroke='%23DFD5C5' stroke-opacity='0.14' stroke-width='0.6'/%3E%3C!-- scattered florals --%3E%3Cuse href='%23leaf' transform='translate(38 38) rotate(-28)'/%3E%3Cuse href='%23leaf' transform='translate(30 46) rotate(-140) scale(0.8)'/%3E%3Cuse href='%23rose' transform='translate(34 42) scale(0.95)'/%3E%3Cuse href='%23leaf' transform='translate(148 56) rotate(24) scale(0.85)'/%3E%3Cuse href='%23bud' transform='translate(144 52)'/%3E%3Cuse href='%23leaf' transform='translate(96 118) rotate(-40) scale(0.9)'/%3E%3Cuse href='%23leaf' transform='translate(92 128) rotate(130) scale(0.75)'/%3E%3Cuse href='%23rose' transform='translate(92 122) scale(0.82)'/%3E%3Cuse href='%23leaf' transform='translate(182 162) rotate(-18) scale(0.9)'/%3E%3Cuse href='%23leaf' transform='translate(174 170) rotate(150) scale(0.78)'/%3E%3Cuse href='%23rose' transform='translate(178 166) scale(0.92)'/%3E%3Cuse href='%23bud' transform='translate(46 178)'/%3E%3Cuse href='%23leaf' transform='translate(50 180) rotate(18) scale(0.72)'/%3E%3Ccircle cx='116' cy='28' r='1.3' fill='%239EB39C' fill-opacity='0.28'/%3E%3Ccircle cx='194' cy='96' r='1.4' fill='%23E8B9C1' fill-opacity='0.34'/%3E%3Ccircle cx='20' cy='116' r='1.2' fill='%23E8B9C1' fill-opacity='0.32'/%3E%3Ccircle cx='134' cy='198' r='1.3' fill='%239EB39C' fill-opacity='0.28'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 12% 10%, rgba(232, 185, 193, 0.16), transparent 36%),
+    radial-gradient(circle at 90% 18%, rgba(158, 179, 156, 0.14), transparent 38%),
+    radial-gradient(circle at 75% 88%, rgba(232, 185, 193, 0.12), transparent 40%);
+  background-attachment: fixed;
+  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100%;
+  cursor: var(--cursor-bow-default);
+}
+
+/* Custom Cursor rules (disabled when html/body has .no-custom-cursor) */
+html:not(.no-custom-cursor),
+body:not(.no-custom-cursor),
+html:not(.no-custom-cursor) dialog::backdrop {
+  cursor: var(--cursor-bow-default);
+}
+
+body:not(.no-custom-cursor) a,
+body:not(.no-custom-cursor) button:not(:disabled),
+body:not(.no-custom-cursor) summary,
+body:not(.no-custom-cursor) select,
+body:not(.no-custom-cursor) label,
+body:not(.no-custom-cursor) [role="button"],
+body:not(.no-custom-cursor) [role="tab"],
+body:not(.no-custom-cursor) .clickable-card,
+body:not(.no-custom-cursor) .nav-pill,
+body:not(.no-custom-cursor) .mood-chip,
+body:not(.no-custom-cursor) .cal-day:not(:disabled),
+body:not(.no-custom-cursor) input[type="checkbox"],
+body:not(.no-custom-cursor) input[type="radio"],
+body:not(.no-custom-cursor) input[type="file"],
+body:not(.no-custom-cursor) input[type="range"],
+body:not(.no-custom-cursor) input[type="submit"],
+body:not(.no-custom-cursor) input[type="button"] {
+  cursor: var(--cursor-bow-pointer);
+}
+
+body:not(.no-custom-cursor) input[type="text"],
+body:not(.no-custom-cursor) input[type="password"],
+body:not(.no-custom-cursor) input[type="number"],
+body:not(.no-custom-cursor) input[type="date"],
+body:not(.no-custom-cursor) input[type="time"],
+body:not(.no-custom-cursor) input[type="search"],
+body:not(.no-custom-cursor) textarea {
+  cursor: text;
+}
+
+body:not(.no-custom-cursor) button:disabled,
+body:not(.no-custom-cursor) .cal-day:disabled {
+  cursor: var(--cursor-bow-default);
+}
+
+html.no-custom-cursor,
+body.no-custom-cursor,
+body.no-custom-cursor *,
+html.no-custom-cursor dialog::backdrop {
+  cursor: auto;
+}
+body.no-custom-cursor a,
+body.no-custom-cursor button:not(:disabled),
+body.no-custom-cursor summary,
+body.no-custom-cursor select,
+body.no-custom-cursor label,
+body.no-custom-cursor [role="button"],
+body.no-custom-cursor [role="tab"],
+body.no-custom-cursor .clickable-card,
+body.no-custom-cursor .nav-pill,
+body.no-custom-cursor .mood-chip,
+body.no-custom-cursor .cal-day:not(:disabled),
+body.no-custom-cursor input[type="checkbox"],
+body.no-custom-cursor input[type="radio"],
+body.no-custom-cursor input[type="file"],
+body.no-custom-cursor input[type="range"],
+body.no-custom-cursor input[type="submit"] {
+  cursor: pointer;
+}
+body.no-custom-cursor input[type="text"],
+body.no-custom-cursor input[type="password"],
+body.no-custom-cursor input[type="number"],
+body.no-custom-cursor input[type="date"],
+body.no-custom-cursor input[type="time"],
+body.no-custom-cursor input[type="search"],
+body.no-custom-cursor textarea {
+  cursor: text;
+}
+
+/* Typography utilities */
+.font-serif-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+.font-body {
+  font-family: 'Quicksand', system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   Vertical Left Lace Trim (Sage #9EB39C + Pastel Pink #E8B9C1)
+   ========================================================================== */
+.lace-trim-left {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--lace-width);
+  z-index: 40;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='72' viewBox='0 0 36 72'%3E%3C!-- Sage woven base ribbon --%3E%3Crect x='0' y='0' width='20' height='72' fill='%239EB39C'/%3E%3Crect x='0' y='0' width='16' height='72' fill='%23A8BBA6'/%3E%3C!-- Delicate ivory inner embroidery dots --%3E%3Ccircle cx='8' cy='9' r='2.1' fill='%23F9F6EE' fill-opacity='0.85'/%3E%3Ccircle cx='8' cy='27' r='2.1' fill='%23F9F6EE' fill-opacity='0.85'/%3E%3Ccircle cx='8' cy='45' r='2.1' fill='%23F9F6EE' fill-opacity='0.85'/%3E%3Ccircle cx='8' cy='63' r='2.1' fill='%23F9F6EE' fill-opacity='0.85'/%3E%3Ccircle cx='13' cy='18' r='1.3' fill='%23F9ECEE'/%3E%3Ccircle cx='13' cy='36' r='1.3' fill='%23F9ECEE'/%3E%3Ccircle cx='13' cy='54' r='1.3' fill='%23F9ECEE'/%3E%3Ccircle cx='13' cy='0' r='1.3' fill='%23F9ECEE'/%3E%3Ccircle cx='13' cy='72' r='1.3' fill='%23F9ECEE'/%3E%3C!-- Dashed stitching seam --%3E%3Cline x1='17.5' y1='0' x2='17.5' y2='72' stroke='%23FFFDF8' stroke-width='1.1' stroke-dasharray='3 3'/%3E%3C!-- Pastel pink scalloped lace edge --%3E%3Cpath d='M20 0 Q34 9 20 18 Q34 27 20 36 Q34 45 20 54 Q34 63 20 72 L19 72 L19 0 Z' fill='%23E8B9C1'/%3E%3Cpath d='M20 2 Q31 9 20 16 Q31 27 20 34 Q31 45 20 52 Q31 63 20 70' fill='none' stroke='%23FFFDF8' stroke-width='1.1' stroke-dasharray='1.8 2'/%3E%3C!-- Eyelet lace holes --%3E%3Ccircle cx='23.5' cy='9' r='2' fill='%23F9F6EE'/%3E%3Ccircle cx='23.5' cy='27' r='2' fill='%23F9F6EE'/%3E%3Ccircle cx='23.5' cy='45' r='2' fill='%23F9F6EE'/%3E%3Ccircle cx='23.5' cy='63' r='2' fill='%23F9F6EE'/%3E%3C!-- Outer picot loops --%3E%3Ccircle cx='27.5' cy='9' r='1.2' fill='%23E8B9C1'/%3E%3Ccircle cx='27.5' cy='27' r='1.2' fill='%23E8B9C1'/%3E%3Ccircle cx='27.5' cy='45' r='1.2' fill='%23E8B9C1'/%3E%3Ccircle cx='27.5' cy='63' r='1.2' fill='%23E8B9C1'/%3E%3C!-- Tiny ribbon stripe on far left --%3E%3Crect x='2' y='0' width='1.5' height='72' fill='%23F9F6EE' fill-opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: var(--lace-width) auto;
+  filter: drop-shadow(3px 0 8px rgba(124, 96, 86, 0.14));
+}
+
+.app-offset {
+  padding-left: calc(var(--lace-width) + 0.5rem);
+}
+
+/* ==========================================================================
+   Cards, Vintage Borders & Washi Tape
+   ========================================================================== */
+.coquette-card {
+  background-color: rgba(255, 253, 248, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(232, 185, 193, 0.52);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.28s ease, border-color 0.28s ease, translate 0.25s ease;
+}
+
+.coquette-card:hover {
+  border-color: rgba(232, 185, 193, 0.78);
+}
+
+.clickable-card:hover {
+  box-shadow: var(--shadow-hover);
+  translate: 0 -2px;
+}
+
+.coquette-subcard {
+  background-color: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(232, 185, 193, 0.42);
+  border-radius: 1.1rem;
+}
+
+/* Subtle lace divider */
+.lace-divider {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 Q18 10 24 5' fill='none' stroke='%23E8B9C1' stroke-width='1.1' stroke-opacity='0.75'/%3E%3Ccircle cx='12' cy='5' r='1.3' fill='%239EB39C' fill-opacity='0.75'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Washi tape decorative strip */
+.washi-tape {
+  position: relative;
+}
+.washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  translate: -50% 0;
+  width: 78px;
+  height: 20px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(232, 185, 193, 0.55),
+    rgba(232, 185, 193, 0.55) 6px,
+    rgba(255, 253, 248, 0.6) 6px,
+    rgba(255, 253, 248, 0.6) 11px
+  );
+  border-left: 1px dashed rgba(189, 111, 127, 0.25);
+  border-right: 1px dashed rgba(189, 111, 127, 0.25);
+  rotate: -2deg;
+  box-shadow: 0 2px 6px rgba(124, 96, 86, 0.08);
+  pointer-events: none;
+}
+
+.washi-tape-sage::before {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(158, 179, 156, 0.48),
+    rgba(158, 179, 156, 0.48) 6px,
+    rgba(255, 253, 248, 0.62) 6px,
+    rgba(255, 253, 248, 0.62) 11px
+  );
+  border-color: rgba(94, 118, 92, 0.22);
+  rotate: 1.5deg;
+}
+
+/* Lined journal textarea */
+.journal-paper {
+  background-color: rgba(255, 253, 248, 0.9);
+  background-image: linear-gradient(to bottom, transparent 27px, rgba(232, 185, 193, 0.28) 28px);
+  background-size: 100% 28px;
+  line-height: 28px;
+  padding-top: 6px;
+}
+
+.notes-paper-pink {
+  background-color: rgba(253, 245, 246, 0.88);
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(232, 185, 193, 0.35) 32px);
+  background-size: 100% 32px;
+  line-height: 32px;
+}
+
+.notes-paper-sage {
+  background-color: rgba(242, 247, 241, 0.88);
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(158, 179, 156, 0.35) 32px);
+  background-size: 100% 32px;
+  line-height: 32px;
+}
+
+/* Inputs & Buttons */
+.coquette-input {
+  background-color: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(232, 185, 193, 0.65);
+  border-radius: 0.9rem;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.coquette-input:focus {
+  outline: none;
+  border-color: var(--sage-deep);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(158, 179, 156, 0.28);
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, #EABFC6 0%, #DFACB5 100%);
+  color: #4A2D33;
+  border: 1px solid rgba(189, 111, 127, 0.32);
+  box-shadow: 0 4px 12px -4px rgba(189, 111, 127, 0.35);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-pink:hover {
+  filter: brightness(0.98);
+  box-shadow: 0 6px 16px -4px rgba(189, 111, 127, 0.42);
+  transform: translateY(-1px);
+}
+.btn-pink:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-sage {
+  background: linear-gradient(135deg, #A9BEA7 0%, #92A990 100%);
+  color: #273726;
+  border: 1px solid rgba(94, 118, 92, 0.3);
+  box-shadow: 0 4px 12px -4px rgba(94, 118, 92, 0.3);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-sage:hover {
+  filter: brightness(0.98);
+  box-shadow: 0 6px 16px -4px rgba(94, 118, 92, 0.38);
+  transform: translateY(-1px);
+}
+.btn-sage:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-ghost {
+  background-color: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(232, 185, 193, 0.55);
+  color: var(--ink);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.btn-ghost:hover {
+  background-color: var(--pink-soft);
+  border-color: rgba(189, 111, 127, 0.45);
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 2px;
+}
+
+/* Navigation Pills */
+.nav-pill {
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+.nav-pill:hover {
+  background-color: rgba(249, 236, 238, 0.8);
+  color: var(--ink);
+}
+.nav-pill[aria-selected="true"] {
+  background: linear-gradient(135deg, rgba(232, 185, 193, 0.65), rgba(247, 229, 232, 0.92));
+  border-color: rgba(189, 111, 127, 0.38);
+  color: #4A2D33;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -6px rgba(189, 111, 127, 0.45);
+}
+
+/* Custom Checkbox (cute sage/pink vintage box) */
+.coquette-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  border-radius: 0.42rem;
+  border: 1.6px solid rgba(158, 179, 156, 0.95);
+  background-color: #FFFDF8;
+  display: inline-grid;
+  place-content: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+.coquette-check::after {
+  content: '';
+  width: 0.62rem;
+  height: 0.36rem;
+  border-left: 2.2px solid #FFFDF8;
+  border-bottom: 2.2px solid #FFFDF8;
+  transform: rotate(-45deg) scale(0);
+  margin-top: -2px;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.coquette-check:checked {
+  background-color: var(--sage-deep);
+  border-color: var(--sage-deep);
+}
+.coquette-check:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+.coquette-check-pink {
+  border-color: rgba(214, 140, 155, 0.95);
+}
+.coquette-check-pink:checked {
+  background-color: var(--pink-deep);
+  border-color: var(--pink-deep);
+}
+
+/* Keychain focus outline suppression so clicking doesn't show a green box */
+.keychain-cluster,
+.keychain-cluster:focus,
+.keychain-cluster:focus-visible,
+.keychain-cluster *:focus,
+.keychain-cluster *:focus-visible,
+.keychain-anchor,
+.keychain-anchor:focus,
+.keychain-anchor:focus-visible,
+.keychain-anchor:active,
+.keychain-decor-item,
+.keychain-decor-item:focus,
+.keychain-decor-item:focus-visible,
+.keychain-decor-item:active,
+#btn-open-keychain-gallery:focus,
+#btn-open-keychain-gallery:focus-visible {
+  outline: none !important;
+}
+
+/* ==========================================================================
+   Section View Switching
+   ========================================================================== */
+.tab-panel {
+  animation: panelFadeIn 0.3s ease;
+}
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ==========================================================================
+   Interactive Photo Keychain (Pendulum Physics + Acrylic Glint)
+   ========================================================================== */
+.keychain-cluster {
+  position: relative;
+}
+
+.keychain-anchor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 12px;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+}
+
+/* Multi-charm Dangling Layer (anchored at shared gold ring center x=50%, no z-index isolation) */
+.keychain-decor-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.keychain-decor-item {
+  position: absolute;
+  top: var(--charm-top, 18px);
+  left: var(--charm-left, -64px);
+  width: var(--charm-width, 128px);
+  z-index: var(--charm-z, 2);
+  transform-origin: var(--charm-origin, top center);
+  user-select: none;
+  touch-action: none;
+  pointer-events: auto;
+  rotate: var(--charm-base-rot, 0deg);
+}
+
+.keychain-decor-item.charm-is-jpg {
+  mix-blend-mode: multiply;
+}
+
+.keychain-decor-swing {
+  transform-origin: var(--charm-origin, top center);
+  will-change: transform;
+}
+
+.keychain-decor-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(72, 52, 44, 0.18));
+}
+
+.keychain-swing {
+  transform-origin: 50% 12px;
+  will-change: transform;
+}
+
+/* Ambient gentle sway with distinct natural rhythms & delays for each charm */
+@media (prefers-reduced-motion: no-preference) {
+  .keychain-sway-ambient:not(.keychain-paused):not(.keychain-dragging) {
+    animation: keychainGentleSway 5.6s ease-in-out infinite;
+  }
+  .keychain-decor-item.keychain-decor-sway-ambient:not(.keychain-paused):not(.keychain-dragging) {
+    animation: keychainCharmSway var(--charm-dur, 4.4s) ease-in-out var(--charm-delay, -1.2s) infinite;
+  }
+}
+
+@keyframes keychainGentleSway {
+  0%, 100% {
+    rotate: -2.4deg;
+  }
+  50% {
+    rotate: 2.6deg;
+  }
+}
+
+@keyframes keychainCharmSway {
+  0%, 100% {
+    rotate: calc(var(--charm-base-rot, 0deg) - var(--charm-amp, 3.2deg));
+  }
+  50% {
+    rotate: calc(var(--charm-base-rot, 0deg) + var(--charm-amp, 3.2deg));
+  }
+}
+
+@media (max-width: 640px) {
+  .keychain-decor-item {
+    width: var(--charm-width-sm, 100px);
+    left: var(--charm-left-sm, -50px);
+    top: var(--charm-top-sm, 18px);
+    transform-origin: var(--charm-origin-sm, top center);
+  }
+  .keychain-decor-swing {
+    transform-origin: var(--charm-origin-sm, top center);
+  }
+}
+
+.keychain-ring {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 3px solid #D8C097;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85),
+    0 2px 4px rgba(100, 78, 60, 0.25);
+  background: transparent;
+  position: relative;
+}
+.keychain-ring::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 252, 240, 0.7);
+}
+
+.keychain-chain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: -3px;
+}
+
+.keychain-link {
+  width: 7px;
+  height: 11px;
+  border: 2px solid #CFAF7E;
+  border-radius: 9999px;
+  margin-top: -3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 1px 2px 3px rgba(100, 78, 60, 0.16);
+}
+.keychain-link:nth-child(even) {
+  width: 4px;
+  height: 9px;
+  background: linear-gradient(90deg, #B8935E, #EFE0BF, #C7A46F);
+  border: none;
+}
+
+.keychain-clasp {
+  width: 14px;
+  height: 12px;
+  border-radius: 4px 4px 7px 7px;
+  background: linear-gradient(135deg, #EFE0BF 0%, #CFAF7E 55%, #A6834D 100%);
+  border: 1px solid rgba(130, 98, 52, 0.35);
+  margin-top: -2px;
+  box-shadow: 0 2px 4px rgba(90, 68, 45, 0.2);
+}
+
+.keychain-charm-frame {
+  position: relative;
+  width: 108px;
+  padding: 6px 6px 18px 6px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 243, 238, 0.92) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  outline: 1px solid rgba(232, 185, 193, 0.65);
+  box-shadow:
+    var(--kc-shadow-x, 4px) var(--kc-shadow-y, 12px) 22px -6px rgba(112, 82, 74, 0.28),
+    0 2px 6px rgba(112, 82, 74, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, outline-color 0.2s ease;
+}
+
+.keychain-charm-frame:hover {
+  outline-color: rgba(232, 185, 193, 0.92);
+}
+
+/* Acrylic specular glare overlay */
+.keychain-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 12%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0.56) 46%,
+    rgba(255, 255, 255, 0.12) 56%,
+    transparent 74%
+  );
+  background-size: 220% 220%;
+  background-position: var(--kc-glare-x, 30%) var(--kc-glare-y, 20%);
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  border-radius: 10px;
+}
+
+.keychain-charm-hole {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  translate: -50% 0;
+  width: 8px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(190, 155, 130, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.keychain-charm-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #F4E9EB;
+  border: 1px solid rgba(232, 185, 193, 0.45);
+}
+
+.keychain-charm-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+  display: block;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.keychain-charm-photo img.kc-photo-swapping {
+  opacity: 0.15;
+  transform: scale(0.92);
+}
+
+@keyframes keychainTapBounce {
+  0% { scale: 1; }
+  35% { scale: 1.06 0.96; }
+  65% { scale: 0.98 1.03; }
+  100% { scale: 1; }
+}
+
+.keychain-tap-bounce {
+  animation: keychainTapBounce 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keychain-charm-photo img {
+    transition: opacity 0.12s ease;
+    transform: none !important;
+  }
+  .keychain-tap-bounce {
+    animation: none !important;
+  }
+}
+
+/* Cute mini bow charm glued to corner */
+.keychain-mini-bow {
+  position: absolute;
+  top: 3px;
+  right: -2px;
+  width: 24px;
+  height: 18px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(140, 82, 95, 0.25));
+}
+
+/* ==========================================================================
+   Calendar Grid (shared by Main 2027, Content Planner, Skripsi)
+   ========================================================================== */
+.cal-day {
+  position: relative;
+  min-height: 46px;
+  border-radius: 0.85rem;
+  border: 1px solid transparent;
+  background-color: rgba(255, 253, 248, 0.55);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 5px 2px 4px;
+}
+
+.cal-day:hover:not(:disabled) {
+  background-color: rgba(249, 236, 238, 0.9);
+  border-color: rgba(232, 185, 193, 0.72);
+  transform: translateY(-1px);
+}
+
+.cal-day-selected {
+  background: linear-gradient(155deg, rgba(232, 185, 193, 0.72) 0%, rgba(247, 229, 232, 0.95) 100%) !important;
+  border-color: rgba(189, 111, 127, 0.6) !important;
+  font-weight: 700;
+  color: #4A2D33;
+  box-shadow: 0 4px 10px -4px rgba(189, 111, 127, 0.42);
+}
+
+.cal-day-sage-selected {
+  background: linear-gradient(155deg, rgba(158, 179, 156, 0.68) 0%, rgba(230, 238, 228, 0.95) 100%) !important;
+  border-color: rgba(94, 118, 92, 0.58) !important;
+  font-weight: 700;
+  color: #273726;
+  box-shadow: 0 4px 10px -4px rgba(94, 118, 92, 0.35);
+}
+
+.cal-day-muted {
+  opacity: 0.35;
+}
+
+.cal-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.cal-dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 9999px;
+}
+
+/* Career Work Calendar roomy day cells with inline task title pills */
+.cal-day-career {
+  min-height: 76px;
+  align-items: stretch;
+  padding: 5px 4px 4px;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.cal-day-career-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 2px;
+}
+
+.cal-career-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.cal-career-pill {
+  display: block;
+  width: 100%;
+  font-size: 0.61rem;
+  line-height: 1.25;
+  font-weight: 600;
+  padding: 1.5px 4px;
+  border-radius: 5px;
+  border-width: 1px;
+  border-style: solid;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-career-pill-done {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.cal-career-more {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-align: left;
+  padding-left: 2px;
+  line-height: 1.1;
+}
+
+@media (max-width: 640px) {
+  .cal-day-career {
+    min-height: 56px;
+    padding: 4px 2px 3px;
+  }
+  .cal-career-pill {
+    font-size: 0.55rem;
+    padding: 1px 2.5px;
+  }
+}
+
+/* ==========================================================================
+   Lock Screen
+   ========================================================================== */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  padding-left: calc(var(--lace-width) + 1.5rem);
+  background-color: var(--linen);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(232, 185, 193, 0.32), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(158, 179, 156, 0.28), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ccircle cx='35' cy='40' r='5' fill='%23E8B9C1' fill-opacity='0.26'/%3E%3Ccircle cx='42' cy='44' r='4' fill='%23E8B9C1' fill-opacity='0.2'/%3E%3Ccircle cx='28' cy='44' r='4' fill='%239EB39C' fill-opacity='0.22'/%3E%3Ccircle cx='135' cy='125' r='5' fill='%23E8B9C1' fill-opacity='0.24'/%3E%3Ccircle cx='144' cy='121' r='4' fill='%239EB39C' fill-opacity='0.22'/%3E%3Ccircle cx='90' cy='18' r='2.5' fill='%239EB39C' fill-opacity='0.22'/%3E%3Ccircle cx='18' cy='140' r='2.5' fill='%23E8B9C1' fill-opacity='0.28'/%3E%3C/svg%3E");
+  transition: opacity 0.38s ease, visibility 0.38s ease;
+}
+
+.lock-screen.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes shakeX {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -8px 0; }
+  40% { translate: 8px 0; }
+  60% { translate: -5px 0; }
+  80% { translate: 5px 0; }
+}
+.shake {
+  animation: shakeX 0.38s ease;
+}
+
+/* ==========================================================================
+   Native <dialog> Modals (Modern Web Guidance compliant)
+   ========================================================================== */
+dialog.coquette-dialog {
+  border: 1px solid rgba(232, 185, 193, 0.72);
+  border-radius: 1.6rem;
+  padding: 0;
+  width: min(94vw, 560px);
+  max-height: 88dvh;
+  background-color: #FFFDF8;
+  color: var(--ink);
+  box-shadow: 0 24px 60px -15px rgba(90, 62, 56, 0.32);
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.coquette-dialog.dialog-wide {
+  width: min(94vw, 720px);
+}
+
+dialog.coquette-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialogPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.coquette-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.coquette-dialog::backdrop {
+  background-color: rgba(74, 58, 52, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes dialogPopIn {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.dialog-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ==========================================================================
+   Accessible Toast Region (popover="manual" + graceful fallback)
+   ========================================================================== */
+.toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 120;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.55rem;
+  max-width: min(92vw, 340px);
+  pointer-events: none;
+}
+
+.toast-item {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: auto;
+  top: auto;
+  margin: 0;
+  max-width: min(92vw, 340px);
+  padding: 0.72rem 0.9rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(232, 185, 193, 0.72);
+  background: rgba(255, 253, 248, 0.96);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  box-shadow: 0 10px 26px -8px rgba(100, 72, 66, 0.24);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.25s ease, translate 0.25s ease, bottom 0.22s ease, display 0.25s ease, overlay 0.25s ease;
+  transition-behavior: allow-discrete;
+}
+
+.toast-item[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+}
+
+.toast-item-entering {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.toast-item-leaving {
+  opacity: 0;
+  translate: 14px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel,
+  dialog.coquette-dialog[open],
+  .shake {
+    animation: none !important;
+  }
+  .toast-item {
+    transition: opacity 0.15s ease;
+    translate: 0 0 !important;
+  }
+  .coquette-card,
+  .clickable-card:hover {
+    translate: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(249, 246, 238, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 185, 193, 0.72);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(158, 179, 156, 0.85);
+}
+
+/* Mood Chip Active states */
+.mood-chip {
+  border: 1px solid rgba(232, 185, 193, 0.5);
+  background: rgba(255, 253, 248, 0.82);
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mood-chip:hover {
+  background: var(--pink-soft);
+  transform: translateY(-1px);
+}
+.mood-chip[aria-pressed="true"] {
+  background: linear-gradient(145deg, #F8E5E9 0%, #E7F0E5 100%);
+  border-color: var(--pink-deep);
+  box-shadow: 0 6px 14px -6px rgba(189, 111, 127, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Progress Bar smooth fill */
+.progress-fill {
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide scrollbars cleanly for mobile horizontal nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Journal Interactive Corkboard / Pinboard
+   ========================================================================== */
+.corkboard-frame {
+  position: relative;
+  padding: 13px;
+  border-radius: 1.35rem;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 232, 204, 0.06) 0px,
+      rgba(255, 232, 204, 0.06) 2px,
+      rgba(66, 40, 18, 0.08) 2px,
+      rgba(66, 40, 18, 0.08) 5px
+    ),
+    linear-gradient(145deg, #BA8E62 0%, #9A6F46 48%, #7E5632 100%);
+  border: 1px solid #6E4A29;
+  box-shadow:
+    0 18px 34px -16px rgba(92, 62, 38, 0.42),
+    inset 0 2px 3px rgba(255, 232, 204, 0.32),
+    inset 0 -2px 4px rgba(56, 33, 16, 0.4);
+}
+
+.corkboard-surface {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 410px;
+  height: 430px;
+  border-radius: 0.7rem;
+  overflow: hidden;
+  background-color: #C99B6D;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 238, 212, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(92, 56, 26, 0.22), transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23C99B6D'/%3E%3Cg fill-opacity='0.24'%3E%3Ccircle cx='12' cy='14' r='2.1' fill='%23996A3E'/%3E%3Ccircle cx='28' cy='8' r='1.3' fill='%23E3BF96'/%3E%3Ccircle cx='44' cy='22' r='2.6' fill='%23A67547'/%3E%3Ccircle cx='66' cy='10' r='1.6' fill='%23885A32'/%3E%3Ccircle cx='88' cy='19' r='2.2' fill='%23DDB48A'/%3E%3Ccircle cx='108' cy='12' r='1.5' fill='%23996A3E'/%3E%3Ccircle cx='18' cy='42' r='2.4' fill='%23DFB990'/%3E%3Ccircle cx='38' cy='48' r='1.5' fill='%238A5C33'/%3E%3Ccircle cx='59' cy='38' r='2.2' fill='%23A97849'/%3E%3Ccircle cx='78' cy='46' r='1.8' fill='%238D5F35'/%3E%3Ccircle cx='102' cy='40' r='2.5' fill='%23E0BA92'/%3E%3Ccircle cx='8' cy='72' r='1.7' fill='%23895B32'/%3E%3Ccircle cx='26' cy='68' r='2.3' fill='%23AA794A'/%3E%3Ccircle cx='52' cy='76' r='1.9' fill='%23DFB990'/%3E%3Ccircle cx='72' cy='66' r='2.5' fill='%2398693D'/%3E%3Ccircle cx='96' cy='74' r='1.6' fill='%23E3BF96'/%3E%3Ccircle cx='112' cy='64' r='2.1' fill='%23885A32'/%3E%3Ccircle cx='16' cy='98' r='2.5' fill='%23A17144'/%3E%3Ccircle cx='36' cy='108' r='1.5' fill='%23E2BE95'/%3E%3Ccircle cx='60' cy='96' r='2.1' fill='%23885A32'/%3E%3Ccircle cx='84' cy='106' r='2.6' fill='%23DFB990'/%3E%3Ccircle cx='106' cy='98' r='1.8' fill='%239A6B3F'/%3E%3Cpath d='M14 28 l6 2 M74 26 l5 -3 M40 88 l7 1 M92 56 l6 -2 M24 84 l4 3 M62 54 l5 2' stroke='%238A5C33' stroke-opacity='0.18' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 4px 12px rgba(64, 38, 16, 0.38),
+    inset 0 0 0 1px rgba(84, 52, 24, 0.35);
+}
+
+@media (max-width: 640px) {
+  .corkboard-surface {
+    min-height: 360px;
+    height: 380px;
+  }
+}
+
+/* Thin vertical white lace trim on the right inner edge of corkboard */
+.corkboard-lace-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  pointer-events: none;
+  z-index: 4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='48' viewBox='0 0 24 48'%3E%3Crect x='11' y='0' width='13' height='48' fill='%23FFFDF9' fill-opacity='0.93'/%3E%3Cpath d='M11 0 Q0 12 11 24 Q0 36 11 48 L12 48 L12 0 Z' fill='%23FFFDF9' fill-opacity='0.93'/%3E%3Ccircle cx='8' cy='12' r='2' fill='%23C99B6D' fill-opacity='0.45'/%3E%3Ccircle cx='8' cy='36' r='2' fill='%23C99B6D' fill-opacity='0.45'/%3E%3Ccircle cx='16' cy='6' r='1.5' fill='%23C99B6D' fill-opacity='0.32'/%3E%3Ccircle cx='16' cy='24' r='1.5' fill='%23C99B6D' fill-opacity='0.32'/%3E%3Ccircle cx='16' cy='42' r='1.5' fill='%23C99B6D' fill-opacity='0.32'/%3E%3Cline x1='12.5' y1='0' x2='12.5' y2='48' stroke='%23E6D8C8' stroke-width='0.9' stroke-dasharray='2 2.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-size: 24px auto;
+  filter: drop-shadow(-2px 0 3px rgba(68, 42, 20, 0.22));
+}
+
+/* Decorative light-blue washi tape on corkboard corners */
+.cork-washi-blue {
+  position: absolute;
+  width: 72px;
+  height: 19px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(181, 216, 238, 0.86),
+    rgba(181, 216, 238, 0.86) 6px,
+    rgba(225, 241, 250, 0.88) 6px,
+    rgba(225, 241, 250, 0.88) 12px
+  );
+  border-left: 1px dashed rgba(108, 152, 184, 0.4);
+  border-right: 1px dashed rgba(108, 152, 184, 0.4);
+  box-shadow: 0 2px 5px rgba(72, 48, 28, 0.22);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.cork-sticker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(64, 38, 16, 0.3));
+}
+
+/* Draggable pinned items */
+.cork-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+  cursor: grab;
+  transition: box-shadow 0.2s ease, scale 0.16s ease;
+}
+
+.cork-item.cork-dragging {
+  cursor: grabbing !important;
+  z-index: 40;
+  scale: 1.035;
+}
+
+.cork-pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  translate: -50% 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset -2px -3px 4px rgba(0, 0, 0, 0.24),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.65),
+    2px 4px 5px rgba(48, 28, 12, 0.42);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cork-polaroid {
+  width: 146px;
+  padding: 8px 8px 12px 8px;
+  border-radius: 5px;
+  background: #FFFDF9;
+  border: 1px solid rgba(215, 200, 185, 0.8);
+  box-shadow: 3px 6px 14px -3px rgba(52, 32, 14, 0.38);
+}
+
+.cork-polaroid-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #F4ECE4;
+}
+
+.cork-polaroid-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  display: block;
+  pointer-events: none;
+}
+
+.cork-note {
+  width: 164px;
+  padding: 18px 12px 12px;
+  border-radius: 4px 4px 10px 4px;
+  border: 1px solid rgba(130, 100, 80, 0.16);
+  box-shadow: 3px 6px 13px -3px rgba(52, 32, 14, 0.34);
+}
+.cork-note-cream { background: #FFF8E7; color: #544234; }
+.cork-note-pink  { background: #FBE6EA; color: #5C3841; }
+.cork-note-sage  { background: #E5EFE3; color: #2F462E; }
+.cork-note-blue  { background: #E3F0FA; color: #2E485C; }
+
+.cork-item-delete {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 21px;
+  height: 21px;
+  border-radius: 9999px;
+  background: #FFFDF8;
+  border: 1px solid rgba(189, 111, 127, 0.65);
+  color: #8E3F50;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(52, 32, 14, 0.25);
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  z-index: 3;
+}
+.cork-item-delete:hover {
+  opacity: 1;
+  background: #F9ECEE;
+  transform: scale(1.08);
+}
+
+@media (max-width: 640px) {
+  .cork-polaroid { width: 122px; padding: 6px 6px 10px 6px; }
+  .cork-note { width: 138px; padding: 16px 10px 10px; }
+}
+
+/* Draggable Sticker Items on Corkboard (frameless sticker look, no white box) */
+.cork-item-sticker {
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cork-item-sticker.cork-sticker-jpg {
+  mix-blend-mode: multiply;
+}
+
+.cork-sticker-wrap {
+  width: 96px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.cork-sticker-wrap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+}
+
+/* Show small delete button on hover or touch-active for stickers */
+.cork-item-sticker .cork-item-delete {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.84);
+}
+
+.cork-item-sticker:hover .cork-item-delete,
+.cork-item-sticker:focus-within .cork-item-delete,
+.cork-item-sticker.cork-sticker-active .cork-item-delete,
+.cork-item-sticker.cork-dragging .cork-item-delete {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+@media (max-width: 640px) {
+  .cork-sticker-wrap {
+    width: 78px;
+  }
+}
+
+/* Sticker Picker Tiles inside Modal */
+.sticker-picker-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem;
+  border-radius: 1rem;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(232, 185, 193, 0.55);
+  box-shadow: 0 3px 10px -4px rgba(124, 96, 86, 0.16);
+  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.sticker-picker-tile:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: rgba(189, 111, 127, 0.72);
+  background: #FFF9FA;
+  box-shadow: 0 8px 16px -6px rgba(189, 111, 127, 0.28);
+}
+
+.sticker-picker-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sticker-picker-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.14));
+}
+
+.sticker-picker-thumb img.sticker-img-jpg {
+  mix-blend-mode: multiply;
+}
